@@ -310,10 +310,9 @@ function setCMSLink(id, value, fallbackURL = '') {
   link.closest('li')?.removeAttribute('hidden');
 }
 
-function applyContactNavigation(contactURL) {
-  const href = safeContentURL(contactURL) || 'recruit.html#contact';
+function applyContactNavigation() {
   document.querySelectorAll('.contact-nav-link').forEach((link) => {
-    link.href = href;
+    link.href = 'recruit.html#contact';
   });
 }
 
@@ -460,8 +459,8 @@ function applySiteSettings(settings) {
   const cmsVisionMessage = String(settings.visionMessage || '').trim();
   if (visionMessage && cmsVisionMessage) visionMessage.textContent = cmsVisionMessage;
 
-  setCMSLink('footer-contact-link', settings.contactUrl, 'recruit.html#contact');
-  applyContactNavigation(settings.contactUrl);
+  setCMSLink('footer-contact-link', 'recruit.html#contact', 'recruit.html#contact');
+  applyContactNavigation();
   setCMSLink('footer-privacy-link', settings.privacyPolicyUrl);
   setCMSLink('legacy-hp-link', settings.legacyArchiveUrl, 'https://www.hit-u-handball.com/blog_top/');
   setCMSLink('recruit-contact-link', settings.contactUrl);
