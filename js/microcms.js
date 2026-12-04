@@ -34,8 +34,6 @@ const PUBLIC_SITE_SETTINGS_FIELDS = Object.freeze([
   'matchesPageImage', 'mediaPageImage', 'recruitPageImage', 'obogPageImage',
   'leagueName', 'playerCount', 'managerCount', 'activityDays', 'activityLocation',
   'presidentName', 'presidentPhoto', 'presidentMessage', 'captainName', 'captainPhoto', 'captainMessage',
-  'recruitMessageTitle', 'recruitMessageBody',
-  'visionMessage',
   'contactUrl',
   'beginnerRate', 'weeklyPracticeDays',
 ]);
@@ -428,17 +426,6 @@ function applySiteSettings(settings) {
     );
     greetingsSection.hidden = !presidentVisible && !captainVisible;
   }
-
-  const recruitMessageTitle = document.getElementById('recruit-message-title');
-  const recruitMessageBody = document.getElementById('recruit-message-body');
-  const cmsRecruitTitle = String(settings.recruitMessageTitle || '').trim();
-  const cmsRecruitBody = String(settings.recruitMessageBody || '').trim();
-  if (recruitMessageTitle && cmsRecruitTitle) recruitMessageTitle.textContent = cmsRecruitTitle;
-  if (recruitMessageBody && cmsRecruitBody) recruitMessageBody.textContent = cmsRecruitBody;
-
-  const visionMessage = document.getElementById('about-vision-message');
-  const cmsVisionMessage = String(settings.visionMessage || '').trim();
-  if (visionMessage && cmsVisionMessage) visionMessage.textContent = cmsVisionMessage;
 
   setCMSLink('footer-contact-link', 'recruit.html#contact', 'recruit.html#contact');
   applyContactNavigation();
