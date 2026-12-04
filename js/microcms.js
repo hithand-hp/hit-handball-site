@@ -36,7 +36,7 @@ const PUBLIC_SITE_SETTINGS_FIELDS = Object.freeze([
   'presidentName', 'presidentPhoto', 'presidentMessage', 'captainName', 'captainPhoto', 'captainMessage',
   'recruitMessageTitle', 'recruitMessageBody',
   'visionMessage',
-  'contactUrl', 'legacyArchiveUrl',
+  'contactUrl',
   'beginnerRate', 'weeklyPracticeDays',
 ]);
 const PUBLIC_MEMBER_FIELDS = Object.freeze([
@@ -278,24 +278,6 @@ async function copyShareURL(param, id, button) {
   }
 }
 
-function renderMonthlyScheduleImage(value, source = 'site-settings') {
-  const section = document.getElementById('monthly-schedule-section');
-  const image = document.getElementById('monthly-schedule-image');
-  if (!section || !image) return;
-
-  const imageURL = getCMSImageURL(value);
-  if (!imageURL) return;
-
-  const sourcePriority = { calendar: 1, 'site-settings': 2 };
-  const currentSource = section.dataset.source || '';
-  if ((sourcePriority[currentSource] || 0) > (sourcePriority[source] || 0)) return;
-
-  image.src = imageURL;
-  image.alt = '今月のスケジュール';
-  section.dataset.source = source;
-  section.hidden = false;
-}
-
 function setCMSLink(id, value, fallbackURL = '') {
   const link = document.getElementById(id);
   if (!link) return;
@@ -347,7 +329,6 @@ function renderCMSGreeting(container, role, name, photo, message) {
 }
 
 function applySiteSettings(settings) {
-  renderMonthlyScheduleImage(settings.monthlyScheduleImage, 'site-settings');
   const heroImage = document.querySelector('.hero-image');
   const heroVideo = document.querySelector('.hero-video');
   const heroURL = getCMSImageURL(settings.heroImage);
@@ -461,7 +442,6 @@ function applySiteSettings(settings) {
 
   setCMSLink('footer-contact-link', 'recruit.html#contact', 'recruit.html#contact');
   applyContactNavigation();
-  setCMSLink('legacy-hp-link', settings.legacyArchiveUrl, 'https://www.hit-u-handball.com/blog_top/');
   setCMSLink('recruit-contact-link', settings.contactUrl);
   const recruitContactPending = document.getElementById('recruit-contact-pending');
   if (recruitContactPending) recruitContactPending.hidden = Boolean(safeContentURL(settings.contactUrl));
@@ -488,8 +468,7 @@ function applySiteSettings(settings) {
   if (numbersSection) numbersSection.hidden = !hasRecruitNumbers;
 
   const legacyBanner = document.getElementById('legacy-hp-banner');
-  if (legacyBanner) legacyBanner.hidden = !safeContentURL(settings.legacyArchiveUrl)
-    && !safeContentURL('https://www.hit-u-handball.com/blog_top/');
+  if (legacyBanner) legacyBanner.hidden = false;
 }
 
 async function renderSiteSettings() {

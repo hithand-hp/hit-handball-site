@@ -9,22 +9,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <link rel="stylesheet" href="style.css?v=calendar-no-schedule-image-20261204">
     <style>
         .calendar-extra-information {
             display: grid;
             gap: 1.25rem;
             margin-bottom: 2rem;
         }
-        .calendar-practice-note,
-        .monthly-schedule-card {
+        .calendar-practice-note {
             padding: clamp(1rem, 3vw, 1.5rem);
             border-radius: 10px;
             background: #fff;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
         }
-        .calendar-practice-note h3,
-        .monthly-schedule-card h3 {
+        .calendar-practice-note h3 {
             margin: 0 0 0.5rem;
             font-size: 1.05rem;
         }
@@ -32,15 +30,6 @@
             margin: 0;
             color: var(--color-text-muted);
             line-height: 1.8;
-        }
-        .monthly-schedule-card[hidden] { display: none; }
-        .monthly-schedule-card img {
-            display: block;
-            width: 100%;
-            max-height: 640px;
-            border-radius: 6px;
-            object-fit: contain;
-            object-position: top center;
         }
     </style>
 </head>
@@ -106,10 +95,6 @@
                         <h3 id="calendar-practice-note-title">基本練習日程</h3>
                         <p>火・木 17:00〜 / 土・日 9:00〜 ※変更時は下記カレンダーに記載</p>
                     </section>
-                    <section class="monthly-schedule-card" id="monthly-schedule-section" aria-labelledby="monthly-schedule-title" hidden>
-                        <h3 id="monthly-schedule-title">今月のスケジュール画像</h3>
-                        <img id="monthly-schedule-image" alt="今月のスケジュール">
-                    </section>
                 </div>
 
                 <div class="calendar-export-area" id="calendar-export-area">
@@ -166,8 +151,8 @@
 
     <script src="js/microcms-config.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="js/microcms.js?v=footer-privacy-removed-20261204"></script>
-    <script src="js/calendar.js?v=calendar-png-text-fix-20261202"></script>
+    <script src="js/microcms.js?v=calendar-no-schedule-image-20261204"></script>
+    <script src="js/calendar.js?v=calendar-no-schedule-image-20261204"></script>
     <script src="script.js?v=site-settings-login-20261202"></script>
 </body>
 </html>

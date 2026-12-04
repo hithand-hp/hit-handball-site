@@ -353,10 +353,6 @@ renderCalendar();
 if (typeof isConfigured === "function" && isConfigured() && typeof fetchCMSList === "function") {
     fetchCMSList(MICROCMS_CALENDAR_API_NAME, 100)
         .then((events) => {
-            const monthlyScheduleImage = events.find((event) => getCMSImageURL(event.monthlyScheduleImage))?.monthlyScheduleImage;
-            if (monthlyScheduleImage && typeof renderMonthlyScheduleImage === "function") {
-                renderMonthlyScheduleImage(monthlyScheduleImage, "calendar");
-            }
             calendarEvents = expandCalendarEvents(events
                 .map(normalizeCalendarEvent)
                 .filter((event) => event.dateKey));
