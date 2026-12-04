@@ -235,6 +235,8 @@
             border-radius: 4px;
             font-size: 0.85em;
         }
+        #microcms-blog-grid > *:has(details[open]) { grid-column: 1 / -1; }
+        #microcms-blog-grid > *:has(details[open]) img { max-height: 460px; object-fit: cover; }
         .no-posts {
             grid-column: 1 / -1;
             text-align: center;
