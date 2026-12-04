@@ -950,10 +950,13 @@ function focusCMSPostFromURL(posts) {
   if (!article) return;
   const details = article.querySelector('.news-details');
   if (details) details.open = true;
-  requestAnimationFrame(() => {
-    article.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    article.focus({ preventScroll: true });
-  });
+  const scrollToArticle = () => {
+    const y = article.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  };
+  requestAnimationFrame(scrollToArticle);
+  setTimeout(scrollToArticle, 300);
+  article.focus({ preventScroll: true });
 }
 
 // 1枚のニュースカードをDOM APIで生成
