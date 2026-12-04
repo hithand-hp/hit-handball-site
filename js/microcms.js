@@ -950,12 +950,19 @@ function focusCMSPostFromURL(posts) {
   if (!article) return;
   const details = article.querySelector('.news-details');
   if (details) details.open = true;
+  const section = article.closest("section");
+  if (section) {
+    section.style.opacity = "1";
+    section.style.transform = "none";
+    section.classList.add("visible", "is-visible");
+  }
   const scrollToArticle = () => {
-    const y = article.getBoundingClientRect().top + window.scrollY - 90;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+    const y = article.getBoundingClientRect().top + window.scrollY - 85;
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   };
   requestAnimationFrame(scrollToArticle);
-  setTimeout(scrollToArticle, 300);
+  setTimeout(scrollToArticle, 250);
+  setTimeout(scrollToArticle, 700);
   article.focus({ preventScroll: true });
 }
 
@@ -1162,11 +1169,11 @@ document.addEventListener('DOMContentLoaded', () => {
   memberDialog?.addEventListener('click', (event) => {
     if (event.target === memberDialog) memberDialog.close();
   });
+  if (document.getElementById('microcms-blog-grid')) renderBlogGrid();
   if (document.querySelector('.hero-image, .page-header, #about-info-value-1')) renderSiteSettings();
   if (document.getElementById('cms-members')) renderCMSMembers();
   if (document.getElementById('microcms-gallery-grid') || pageIsHome()) renderCMSGallery();
   if (document.getElementById('cms-history-section')) renderCMSHistory();
-  if (document.getElementById('microcms-blog-grid')) renderBlogGrid();
   if (document.getElementById('microcms-news-grid')) renderNewsGrid();
   if (document.getElementById('home-event-title')) renderHomeSchedule();
 });
