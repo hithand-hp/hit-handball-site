@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カレンダー | 一橋大学体育会ハンドボール部</title>
+    <meta name="description" content="一橋大学体育会ハンドボール部の通常練習、練習試合、公式戦などの月間予定です。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <style>
+        .calendar-extra-information {
+            display: grid;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .calendar-practice-note,
+        .monthly-schedule-card {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+        .calendar-practice-note h3,
+        .monthly-schedule-card h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.05rem;
+        }
+        .calendar-practice-note p {
+            margin: 0;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+        .monthly-schedule-card[hidden] { display: none; }
+        .monthly-schedule-card img {
+            display: block;
+            width: 100%;
+            max-height: 640px;
+            border-radius: 6px;
+            object-fit: contain;
+            object-position: top center;
+        }
+    </style>
+</head>
+<body>
+    <header id="header" class="header scrolled">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav" aria-label="メインナビゲーション">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html" class="active" aria-current="page">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-sm btn-accent">OBの方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger" type="button" aria-label="メニューを開く" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                <li><a href="calendar.html" aria-current="page">CALENDAR<span>カレンダー</span></a></li>
+                <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+            </ul>
+            <div class="mobile-nav-buttons">
+                <a href="recruit.html" class="btn btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-accent">OBの方へ</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="calendar-page">
+        <section class="page-header">
+            <div class="container">
+                <h2 class="page-title">CALENDAR</h2>
+                <p class="page-subtitle">練習・試合予定</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container calendar-container">
+                <div class="calendar-extra-information">
+                    <section class="calendar-practice-note" aria-labelledby="calendar-practice-note-title">
+                        <h3 id="calendar-practice-note-title">基本練習日程</h3>
+                        <p>火・木 17:00〜 / 土・日 9:00〜 ※変更時は下記カレンダーに記載</p>
+                    </section>
+                    <section class="monthly-schedule-card" id="monthly-schedule-section" aria-labelledby="monthly-schedule-title" hidden>
+                        <h3 id="monthly-schedule-title">今月のスケジュール画像</h3>
+                        <img id="monthly-schedule-image" alt="今月のスケジュール">
+                    </section>
+                </div>
+
+                <div class="calendar-export-area" id="calendar-export-area">
+                    <div class="calendar-toolbar">
+                        <h3 id="calendar-month" aria-live="polite"></h3>
+                        <div class="calendar-nav-buttons" data-html2canvas-ignore="true">
+                            <button class="calendar-nav-button" id="calendar-previous" type="button" aria-label="前の月">
+                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <button class="calendar-nav-button" id="calendar-next" type="button" aria-label="次の月">
+                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-legend" aria-label="予定の種類">
+                        <span><i class="calendar-dot practice"></i>通常練習</span>
+                        <span><i class="calendar-dot scrimmage"></i>練習試合</span>
+                        <span><i class="calendar-dot official"></i>公式戦</span>
+                        <span><i class="calendar-dot other"></i>その他</span>
+                    </div>
+
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+                    </div>
+                    <div class="calendar-days" id="calendar-days" aria-label="月間カレンダー"></div>
+                </div>
+
+                <div class="calendar-month-actions" data-html2canvas-ignore="true">
+                    <button class="calendar-action-button" id="calendar-copy-month-url" type="button" data-copy-success-text="URLをコピーしました！">この月のURLをコピー</button>
+                    <button class="calendar-action-button is-primary" id="calendar-save-image" type="button" disabled>画像で保存</button>
+                </div>
+
+                <section class="calendar-agenda" aria-labelledby="calendar-agenda-title">
+                    <div class="calendar-agenda-heading">
+                        <h3 id="calendar-agenda-title">今月の予定</h3>
+                        <button class="calendar-clear-filter" id="calendar-clear-filter" type="button" hidden>月全体を表示</button>
+                    </div>
+                    <p class="calendar-status" id="calendar-status" role="status">予定を読み込んでいます。</p>
+                    <div class="calendar-agenda-list" id="calendar-agenda-list"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club. All Rights Reserved.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/microcms-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="js/calendar.js?v=calendar-png-text-fix-20261202"></script>
+    <script src="script.js?v=site-settings-login-20261202"></script>
+</body>
+</html>

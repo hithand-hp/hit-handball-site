@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新入生の方へ | 一橋大学体育会ハンドボール部</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background-color: var(--color-black);
+            color: #fff;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-family: var(--font-jp);
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+        }
+
+        .message-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-title {
+            font-size: clamp(1.35rem, 4vw, 2rem);
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .financial-intro {
+            max-width: 48rem;
+            margin-right: auto;
+            margin-left: auto;
+            font-size: clamp(0.875rem, 2.2vw, 1rem);
+            line-height: 1.9;
+            text-wrap: balance;
+        }
+
+        @media (max-width: 768px) {
+            .message-title {
+                font-size: clamp(1.2rem, 5vw, 1.6rem);
+            }
+        }
+
+        #recruit-message-body {
+            white-space: pre-line;
+        }
+
+        @media (max-width: 480px) {
+            .message-title {
+                font-size: 1.05rem;
+            }
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .numbers-grid.cms-numbers-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .number-box {
+            padding: 2rem;
+            background: var(--color-light-gray);
+            border-radius: 8px;
+        }
+
+        .num-val {
+            font-family: var(--font-en);
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .num-desc {
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .numbers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .numbers-grid.cms-numbers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header (Same as index) -->
+    <header id="header" class="header scrolled">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-sm btn-accent">OBの方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger" type="button" aria-label="メニューを開く">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+            </ul>
+            <div class="mobile-nav-buttons">
+                <a href="recruit.html" class="btn btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-accent">OBの方へ</a>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2 class="page-title fade-in">RECRUIT</h2>
+                <p class="page-subtitle fade-in">新入生の方へ</p>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="container message-section">
+                <h3 class="message-title" id="recruit-message-title">大学から、新しい挑戦を始めよう。</h3>
+                <p id="recruit-message-body">一橋大学体育会ハンドボール部は、初心者から経験者まで、全員が本気でリーグ昇格を目指し、熱く泥臭くプレーするチームです。「文武両道」を掲げ、限られた時間の中で最大の成果を出すため、考え抜くハンドボールを実践しています。
+                </p>
+            </div>
+        </section>
+
+        <section id="cms-recruit-numbers" class="section fade-in" style="background: #fff;" hidden>
+            <div class="container">
+                <h3 class="section-title text-center" style="text-align: center;">NUMBERS</h3>
+                <div class="numbers-grid cms-numbers-grid">
+                    <div class="number-box" id="recruit-beginner-box" hidden>
+                        <div class="num-val" id="recruit-beginner-rate"></div>
+                        <div class="num-desc">大学から始めた<br>（未経験者率）</div>
+                    </div>
+                    <div class="number-box" id="recruit-practice-box" hidden>
+                        <div class="num-val" id="recruit-practice-days"></div>
+                        <div class="num-desc">週の練習日数<br>（授業優先）</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in" style="background: var(--color-light-gray);">
+            <div class="container" style="max-width: 900px; text-align: center;">
+                <h3 class="section-title">MONTHLY SCHEDULE</h3>
+                <p class="section-subtitle">通常練習・練習試合・公式戦など、今月の予定を月間カレンダーで確認できます。</p>
+                <a href="calendar.html" class="btn btn-accent">
+                    <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                    月間カレンダーを見る
+                </a>
+            </div>
+        </section>
+
+        <section id="cms-recruit-interviews" class="section fade-in" hidden aria-live="polite"></section>
+
+        <section class="section fade-in" style="background: var(--color-light-gray);" hidden>
+            <div class="container" style="max-width: 900px;">
+                <h3 class="section-title text-center" style="text-align: center; margin-bottom: 0.5rem;">FINANCIAL INFO</h3>
+                <p class="section-subtitle text-center" style="text-align: center; margin-bottom: 3rem;">お金に関して（部費・費用目安）</p>
+
+                <div class="financial-container">
+                    <p class="financial-intro text-center" style="margin-bottom: 2rem; color: var(--color-text-muted); text-align: center;">
+                        「体育会は費用が高そう…」という新入生の不安を解消するため、年間の部費および必要経費の明細を包み隠さず公開します。<br class="u-pc-br">
+                        当部はOB・OG会からの手厚い支援により、他の一般的な体育会部活に比べて<strong>自己負担が大幅に抑えられている</strong>のが特徴です。
+                    </p>
+
+                    <div class="financial-grid">
+                        <div class="financial-card">
+                            <h4 class="financial-card-title"><i class="fa-solid fa-calculator"></i> 年間費用目安（概算）</h4>
+                            <table class="financial-table">
+                                <thead>
+                                    <tr>
+                                        <th>項目</th>
+                                        <th>金額</th>
+                                        <th>詳細・用途</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>部費（月額）</strong></td>
+                                        <td><span class="price-val">2,000</span> 円/月</td>
+                                        <td>年間24,000円。ボールや松やに等の消耗品費、大会登録費等に使用。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>遠征・合宿費</strong></td>
+                                        <td>約 <span class="price-val">40,000</span> 円/年</td>
+                                        <td>春・秋のリーグ戦や夏合宿の宿泊費・交通費等。<br><small class="accent">※OB・OG会からの補助により、本来の半額以下に抑えられています。</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>個人用具代</strong></td>
+                                        <td>約 <span class="price-val">15,000</span> 円/年</td>
+                                        <td>競技用シューズ、インドア用ソックス、サポーター等。<br><small class="accent">※練習着などのウェア類は、入部時に部から支給されます。</small></td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>年間合計の目安</strong></td>
+                                        <td>約 <span class="price-val">79,000</span> 円/年</td>
+                                        <td>初年度にかかる概算の総額です。追加の急な徴収はありません。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="financial-points-card">
+                            <h4 class="financial-card-title"><i class="fa-solid fa-shield-halved"></i> お金に関する3つの安心ポイント</h4>
+                            <div class="financial-point-item">
+                                <div class="point-num">01</div>
+                                <div class="point-content">
+                                    <h5>アルバイトとの両立で十分に賄えます</h5>
+                                    <p>部員のほぼ100%がアルバイト（塾講師、家庭教師、飲食店など）をしており、部費は自分の力で工面しています。週4日の練習（授業優先）なので、週2〜3日のアルバイトで無理なく稼ぐことができます。</p>
+                                </div>
+                            </div>
+                            <div class="financial-point-item">
+                                <div class="point-num">02</div>
+                                <div class="point-content">
+                                    <h5>OB・OG会からの強力な資金援助</h5>
+                                    <p>一橋ハンド部には歴史ある強力なOB・OG会があり、現役部員の負担を減らすための援助が非常に充実しています。遠征のバスチャーター代や合宿時の宿泊費の大部分がOB会から補填されているため、実質負担は最低限です。</p>
+                                </div>
+                            </div>
+                            <div class="financial-point-item">
+                                <div class="point-num">03</div>
+                                <div class="point-content">
+                                    <h5>新入生向けの初期費用サポート</h5>
+                                    <p>入部時に必要な公式チームウェア（ユニフォーム、ジャージ、練習着等）は部から無料支給または貸出されます。また、ハンドボール用シューズ等についても、選び方のアドバイスや新入生割引での購入が可能です。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section fade-in" style="background: var(--color-black); color: white; text-align: center;">
+            <div class="container">
+                <h3 class="section-title" style="color: white;">CONTACT & TRIAL</h3>
+                <p style="margin-bottom: 2rem; color: #ccc;">練習の見学・体験は随時受け付けています。お気軽にご連絡ください。</p>
+                <a href="" id="recruit-contact-link" class="btn btn-accent btn-lg" hidden>お問い合わせフォームへ</a>
+                <p id="recruit-contact-pending">見学・体験のお問い合わせ先は準備中です。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Same as index) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club. All Rights Reserved.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/microcms-config.js"></script>
+    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="script.js?v=site-settings-login-20261202"></script>
+</body>
+
+</html>

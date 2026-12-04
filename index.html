@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一橋大学体育会ハンドボール部</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Icon Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <span class="loader-text">HITOTSUBASHI</span>
+            <span class="loader-text accent">HANDBALL</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-sm btn-accent">OBの方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+            </ul>
+            <div class="mobile-nav-buttons">
+                <a href="recruit.html" class="btn btn-outline">新入生の方へ</a>
+                <a href="ob.html" class="btn btn-accent">OBの方へ</a>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <video class="hero-video" autoplay muted loop playsinline preload="metadata" hidden></video>
+                <img src="images/IMG_1642.JPG" alt="選手がシュートを放つ瞬間" class="hero-image active">
+            </div>
+            <div class="hero-content">
+                <h2 class="catchphrase">
+                    <span class="reveal-text">知性と情熱を、</span>
+                    <span class="reveal-text"><span>コートへ。</span></span>
+                </h2>
+                <div class="scroll-indicator">
+                    <span>SCROLL</span>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Match -->
+        <section class="section match-section black-bg fade-in">
+            <div class="container">
+                <div class="match-info">
+                    <div class="match-header">
+                        <h3 class="section-title">UPCOMING SCHEDULE</h3>
+                        <span class="match-label calendar-badge other" id="home-event-type">予定を読み込み中</span>
+                    </div>
+
+                    <h4 class="home-event-title" id="home-event-title">予定を読み込んでいます。</h4>
+                    <p class="home-event-opponent" id="home-event-opponent" hidden></p>
+
+                    <div class="countdown" id="countdown">
+                        <div class="time-block">
+                            <span class="number" id="days">00</span>
+                            <span class="label">DAYS</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="number" id="hours">00</span>
+                            <span class="label">HRS</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="number" id="minutes">00</span>
+                            <span class="label">MIN</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="number" id="seconds">00</span>
+                            <span class="label">SEC</span>
+                        </div>
+                    </div>
+
+                    <div class="match-footer">
+                        <p><i class="fas fa-calendar-alt"></i> <span id="home-event-date"></span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="home-event-location"></span></p>
+                    </div>
+                    <a href="matches.html" class="btn btn-outline btn-white mt-2">試合情報一覧へ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Routes (Moved to top for mobile-first UI) -->
+        <section class="section targets-section fade-in" style="padding-top: 0;">
+            <div class="container container-full">
+                <div class="targets-grid">
+                    <a href="recruit.html" class="target-card recruit-card">
+                        <div class="target-img-wrap">
+                            <img src="images/IMG_1639.JPG" alt="新入生の方へ">
+                        </div>
+                        <div class="target-content">
+                            <h3>FOR FRESHMEN</h3>
+                            <p>新入生の方へ</p>
+                            <span class="arrow-circle"><i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="ob.html" class="target-card obog-card">
+                        <div class="target-img-wrap">
+                            <img src="images/IMG_1641.JPG" alt="OBの方へ">
+                        </div>
+                        <div class="target-content">
+                            <h3>FOR ALUMNI</h3>
+                            <p>OBの方へ</p>
+                            <span class="arrow-circle"><i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Concept & Photos Section -->
+        <section class="section concept-section fade-in">
+            <div class="container">
+                <div class="concept-grid">
+                    <div class="concept-text">
+                        <h3 class="section-title">STATIC <span class="accent">&</span> DYNAMIC</h3>
+                        <p class="section-subtitle">「静」と「動」の融合。</p>
+                        <p>一橋大学の知的なイメージと、ハンドボールの激しい動きや情熱。私たちはその両立を目指し、日々コートで汗を流しています。</p>
+                        <a href="about.html" class="link-arrow">MORE ABOUT US</a>
+                    </div>
+                    <div class="concept-images">
+                        <img src="images/IMG_0470.JPG" alt="ディフェンス" class="img-main parallax">
+                        <img src="images/IMG_1638.JPG" alt="歓喜" class="img-sub parallax" data-speed="0.8">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Freshmen Poster -->
+        <section class="section freshmen-banner-section fade-in">
+            <div class="container container-full">
+                <div class="freshmen-banner">
+                    <img src="images/IMG_1639.JPG" alt="新歓イベント" class="banner-img">
+                    <div class="banner-overlay">
+                        <h2>JOIN OUR TEAM</h2>
+                        <p>大学から新しい挑戦を始めよう。</p>
+                        <a href="recruit.html" class="btn btn-accent btn-lg">新歓特設ページへ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Updates (microCMS 連携) -->
+        <section class="section news-section fade-in">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-title">UPDATES</h3>
+                    <a href="media.html" class="view-all">VIEW ALL <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- microCMS から動的取得（最新3件） -->
+                <div class="news-grid" id="microcms-news-grid" aria-live="polite">
+                    <p class="no-posts">記事を読み込んでいます。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Match Moved Above Targets -->
+
+        <!-- SNS Feed Section -->
+        <section class="section sns-section fade-in">
+            <div class="container container-full">
+                <div class="section-header" style="padding: 0 4%; flex-wrap: wrap; gap: 1rem;">
+                    <h3 class="section-title">INSTAGRAM</h3>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://instagram.com/hit_handball" class="view-all" target="_blank">公式 @HIT_HANDBALL
+                            <i class="fab fa-instagram"></i></a>
+                        <a href="https://instagram.com/hit_hand_2026" class="view-all" target="_blank"
+                            style="color: var(--color-accent);">新歓 @HIT_HAND_2026 <i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="sns-grid">
+                    <a href="https://www.instagram.com/hit_handball/" target="_blank" class="sns-item"><img src="images/IMG_1642.JPG" alt="Instagram Post"></a>
+                    <a href="https://www.instagram.com/hit_handball/" target="_blank" class="sns-item"><img src="images/IMG_0470.JPG" alt="Instagram Post"></a>
+                    <a href="https://www.instagram.com/hit_handball/" target="_blank" class="sns-item"><img src="images/IMG_1638.JPG" alt="Instagram Post"></a>
+                    <a href="https://www.instagram.com/hit_hand_2026/" target="_blank" class="sns-item"><img src="images/IMG_1641.JPG" alt="Instagram Post"></a>
+                    <a href="https://www.instagram.com/hit_hand_2026/" target="_blank" class="sns-item"><img src="images/IMG_1639.JPG" alt="Instagram Post"></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Routes (Moved) -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="logo-en">HITOTSUBASHI<br>HANDBALL</h2>
+                    <p class="logo-jp">一橋大学体育会ハンドボール部</p>
+                    <div class="social-links" aria-label="SNS">
+                        <a href="https://twitter.com/hit_hand" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/channel/UC5CuScJzjh2R5CyfSToFqMg" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="link-col">
+                        <h4>CLUB</h4>
+                        <ul>
+                            <li><a href="about.html">部紹介</a></li>
+                            <li><a href="members.html">メンバー</a></li>
+                            <li><a href="matches.html">試合情報</a></li>
+                            <li><a href="media.html">ニュース・ブログ</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-col">
+                        <h4>INFORMATION</h4>
+                        <ul>
+                            <li><a href="recruit.html">新入生の方へ</a></li>
+                            <li><a href="ob.html">OBの方へ</a></li>
+                            <li><a id="footer-contact-link" href="" hidden>お問い合わせ</a></li>
+                            <li><a id="footer-privacy-link" href="" hidden>プライバシーポリシー</a></li>
+                            <li><a href="login.html">マイページ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club. All Rights Reserved.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/microcms-config.js"></script>
+    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="script.js?v=site-settings-login-20261202"></script>
+</body>
+
+</html>

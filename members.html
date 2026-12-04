@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メンバー | 一橋大学体育会ハンドボール部</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background-color: var(--color-black);
+            color: #fff;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-family: var(--font-jp);
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+        }
+
+        .year-section {
+            margin-bottom: 5rem;
+        }
+
+        .year-title {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--color-accent);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            display: block;
+            width: 100%;
+            appearance: none;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-card:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 4px;
+        }
+
+        .member-img {
+            display: block;
+            aspect-ratio: 1;
+            background: var(--color-light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .member-card:hover .member-img img {
+            transform: scale(1.05);
+        }
+
+        .member-number {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--color-accent);
+            color: #fff;
+            font-family: var(--font-en);
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-top-right-radius: 8px;
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.5rem;
+        }
+
+        .member-name {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-basics {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .member-card-hint {
+            margin-top: 0.75rem;
+            color: var(--color-accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .member-dialog {
+            width: min(92vw, 760px);
+            max-width: none;
+            max-height: 90vh;
+            padding: 0;
+            overflow: auto;
+            border: 0;
+            border-radius: 12px;
+            color: var(--color-text);
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(3px);
+        }
+
+        .member-dialog-panel {
+            position: relative;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        .member-dialog-close {
+            position: sticky;
+            z-index: 1;
+            top: 0;
+            float: right;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            margin: -0.5rem -0.5rem 0 0;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f1f1;
+            color: #222;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .member-profile-layout {
+            display: grid;
+            grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(1.25rem, 4vw, 2.5rem);
+            clear: both;
+        }
+
+        .member-profile-photo-wrap[hidden] { display: none; }
+
+        .member-profile-photo-wrap img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            background: var(--color-light-gray);
+            object-fit: cover;
+        }
+
+        .member-profile-heading {
+            margin: 0 0 1.25rem;
+            font-family: var(--font-jp);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            overflow-wrap: anywhere;
+        }
+
+        .member-profile-romanized {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--color-text-muted);
+            font-family: var(--font-en);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .member-profile-fields {
+            display: grid;
+            gap: 0;
+            margin: 0;
+        }
+
+        .member-profile-row {
+            display: grid;
+            grid-template-columns: 7rem minmax(0, 1fr);
+            gap: 0.75rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e7e7e7;
+            line-height: 1.65;
+        }
+
+        .member-profile-row dt { color: var(--color-text-muted); }
+        .member-profile-row dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+        @media (max-width: 600px) {
+            .member-dialog {
+                width: calc(100vw - 1rem);
+                max-height: calc(100dvh - 1rem);
+                border-radius: 10px;
+            }
+            .member-profile-layout { grid-template-columns: 1fr; }
+            .member-profile-photo-wrap { width: min(100%, 240px); }
+            .member-profile-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
+        }
+
+        .member-position {
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .managed-year-section {
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="header scrolled">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html" class="active">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2 class="page-title fade-in">MEMBERS</h2>
+                <p class="page-subtitle fade-in">メンバー紹介</p>
+            </div>
+        </section>
+
+        <!-- 4th Year -->
+        <section class="section fade-in" style="padding-top: 4rem;">
+            <div class="container">
+                <div id="cms-members" aria-live="polite">
+                    <p class="members-status">メンバー情報は準備中です。</p>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="member-dialog" id="member-profile-dialog" aria-labelledby="member-profile-name-text">
+            <div class="member-dialog-panel">
+                <button class="member-dialog-close" type="button" aria-label="詳細を閉じる" data-member-dialog-close>×</button>
+                <div class="member-profile-layout">
+                    <div class="member-profile-photo-wrap" id="member-profile-photo-wrap" hidden>
+                        <img id="member-profile-photo" alt="">
+                    </div>
+                    <div class="member-profile-content">
+                        <h2 class="member-profile-heading" id="member-profile-heading">
+                            <span id="member-profile-name-text"></span>
+                            <span class="member-profile-romanized" id="member-profile-romanized-name" hidden></span>
+                        </h2>
+                        <dl class="member-profile-fields" id="member-profile-fields"></dl>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/microcms-config.js"></script>
+    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="script.js?v=site-settings-login-20261202"></script>
+    <script>
+        const menuTrigger = document.getElementById('menu-trigger');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'mobile-menu';
+        mobileMenu.innerHTML = `
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT US</a></li>
+                    <li><a href="members.html">MEMBERS</a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+        `;
+        document.body.appendChild(mobileMenu);
+        menuTrigger.addEventListener('click', () => {
+            menuTrigger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

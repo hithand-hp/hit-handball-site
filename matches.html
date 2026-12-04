@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>試合情報 | 一橋大学体育会ハンドボール部</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background-color: var(--color-black);
+            color: #fff;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-family: var(--font-jp);
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+        }
+
+        .match-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .match-tab {
+            padding: 0.8rem 2rem;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .match-tab.active,
+        .match-tab:hover {
+            background: var(--color-accent);
+            color: #fff;
+            border-color: var(--color-accent);
+        }
+
+        .match-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .matches-status {
+            color: var(--color-text-muted);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .match-item {
+            display: flex;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .match-date {
+            flex: 0 0 120px;
+            text-align: center;
+            border-right: 2px solid var(--color-accent);
+            padding-right: 2rem;
+        }
+
+        .match-date .month {
+            font-family: var(--font-en);
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            font-weight: 700;
+        }
+
+        .match-date .day {
+            font-family: var(--font-en);
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--color-black);
+        }
+
+        .match-date .time {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .match-content {
+            flex: 1;
+        }
+
+        .match-league {
+            font-size: 0.8rem;
+            background: var(--color-black);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .match-event-title,
+        .match-result-title {
+            margin: 0 0 0.75rem;
+            font-family: var(--font-jp);
+            font-size: 1.1rem;
+        }
+
+        .match-event-description {
+            margin-top: 0.75rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        .match-teams {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-en);
+        }
+
+        .match-vs {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        .match-venue {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .match-result-score {
+            font-size: 2rem;
+            font-family: var(--font-en);
+            font-weight: 900;
+            color: var(--color-accent);
+            letter-spacing: 0.1em;
+        }
+
+        .results-heading {
+            margin: 3rem 0 1.5rem;
+            font-family: var(--font-jp);
+            font-size: 1.4rem;
+            letter-spacing: 0;
+        }
+
+        .result-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border-left: 5px solid var(--color-accent);
+        }
+
+        .result-badge {
+            flex: 0 0 100px;
+            min-height: 100px;
+            display: grid;
+            place-items: center;
+            background: var(--color-black);
+            color: #fff;
+            font-family: var(--font-en);
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .result-content {
+            flex: 1;
+        }
+
+        .result-meta {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+        }
+
+        .result-comment {
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+
+        .result-stats { margin-top: 1rem; }
+        .result-stats-toggle {
+            padding: 0.6rem 0.9rem;
+            border: 1px solid var(--color-accent);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--color-accent);
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result-stats-toggle:hover,
+        .result-stats-toggle:focus-visible {
+            background: var(--color-accent);
+            color: #fff;
+        }
+        .result-stats-description {
+            margin: 0.75rem 0 0;
+            padding: 1rem;
+            border-radius: 6px;
+            background: #f6f6f6;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+            .match-item,
+            .result-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .match-date {
+                border-right: none;
+                border-bottom: 2px solid var(--color-accent);
+                padding-right: 0;
+                padding-bottom: 1rem;
+                width: 100%;
+                flex: auto;
+            }
+
+            .match-teams {
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .result-badge {
+                width: 100%;
+                flex: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="header scrolled">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html" class="active">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2 class="page-title fade-in">MATCHES</h2>
+                <p class="page-subtitle fade-in">試合情報</p>
+            </div>
+        </section>
+
+        <section class="section fade-in" style="background: var(--color-light-gray); min-height: 60vh;">
+            <div class="container" style="max-width: 900px;">
+                <div class="match-tabs">
+                    <div class="match-tab active">UPCOMING MATCHES</div>
+                    <div class="match-tab">RESULTS</div>
+                </div>
+
+                <p class="matches-status" id="upcoming-matches-status" role="status">試合情報を読み込んでいます。</p>
+                <div class="match-list" id="upcoming-matches" aria-live="polite"></div>
+
+                <h3 class="results-heading">最新の試合結果</h3>
+                <p class="matches-status" id="match-results-status" role="status">試合結果を読み込んでいます。</p>
+                <div class="result-list" id="match-results" aria-live="polite"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/microcms-config.js"></script>
+    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="js/matches.js?v=deep-links-20261201"></script>
+    <script src="script.js?v=site-settings-login-20261202"></script>
+    <script>
+        const menuTrigger = document.getElementById('menu-trigger');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'mobile-menu';
+        mobileMenu.innerHTML = `
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="matches.html">MATCHES</a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+        `;
+        document.body.appendChild(mobileMenu);
+        menuTrigger.addEventListener('click', () => {
+            menuTrigger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

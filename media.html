@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブログ・ギャラリー | 一橋大学体育会ハンドボール部</title>
+    <meta name="description" content="一橋大学体育会ハンドボール部の最新ブログ・試合レポート・ギャラリーをご覧いただけます。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=media-menu-legacy-link-20261204">
+    <style>
+        /* ---- ページヘッダー ---- */
+        .page-header {
+            padding: 150px 0 80px;
+            background-color: var(--color-black);
+            color: #fff;
+            text-align: center;
+        }
+        .page-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+        .page-subtitle {
+            font-family: var(--font-jp);
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+        }
+
+        /* ---- ギャラリー ---- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 0;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-category {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.25rem 0.55rem;
+            background: rgba(13, 13, 13, 0.78);
+            color: #fff;
+            font-size: 0.75rem;
+        }
+        .gallery-caption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 0.75rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        .gallery-status {
+            grid-column: 1 / -1;
+            padding: 2rem 0;
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(139, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+            color: #fff;
+            font-size: 2rem;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .album-card {
+            display: block; width: 100%; padding: 0; border: 0; text-align: left;
+            background: #fff; border-radius: 8px; overflow: hidden; cursor: pointer;
+            box-shadow: 0 5px 22px rgba(0,0,0,.1); transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .album-card:hover, .album-card:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+        .album-cover { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+        .album-card-copy { display: block; padding: 1rem 1.1rem 1.2rem; color: #222; }
+        .album-category { display: inline-block; margin-bottom: .45rem; color: #8b0000; font-size: .78rem; }
+        .album-title { display: block; font-weight: 700; font-size: 1.05rem; }
+        .album-count { display: block; margin-top: .4rem; color: #666; font-size: .85rem; }
+        .album-dialog { width: min(1000px, calc(100% - 2rem)); max-height: 90vh; padding: 1.5rem; border: 0; border-radius: 12px; }
+        .album-dialog::backdrop { background: rgba(0,0,0,.78); }
+        .album-dialog-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+        .album-dialog-close { border:0; background:none; font-size:1.8rem; cursor:pointer; }
+        .album-photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:.75rem; overflow:auto; max-height:70vh; }
+        .album-photo-button { border:0; padding:0; background:none; cursor:zoom-in; }
+        .album-photo-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:5px; }
+        .photo-lightbox { width:min(96vw,1200px); max-width:96vw; max-height:96vh; padding:0; border:0; background:transparent; }
+        .photo-lightbox::backdrop { background:rgba(0,0,0,.92); }
+        .photo-lightbox img { display:block; max-width:100%; max-height:88vh; margin:auto; object-fit:contain; }
+        .photo-lightbox-close { display:block; margin:0 0 .5rem auto; border:0; background:none; color:#fff; font-size:2rem; cursor:pointer; }
+        .year-tabs { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:0 0 2rem; }
+        .year-tab { padding:.6rem 1.1rem; border:1px solid #8b0000; border-radius:999px; color:#8b0000; background:transparent; cursor:pointer; }
+        .year-tab[aria-selected="true"] { color:#fff; background:#8b0000; }
+        .news-author { margin:.2rem 0 .8rem; font-size:.85rem; color:#666; }
+        .news-author a { color:#8b0000; text-decoration:underline; }
+        @media(max-width:600px) { .gallery-grid { grid-template-columns:1fr; } .album-dialog { padding:1rem; } }
+
+        /* ---- 旧HPリンクバナー ---- */
+        .legacy-banner {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-left: 4px solid var(--color-accent, #8b0000);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        }
+        .legacy-banner-text {
+            color: #ccc;
+            font-family: var(--font-jp, sans-serif);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .legacy-banner-text strong {
+            color: #fff;
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+        .legacy-banner-icon {
+            color: var(--color-accent, #8b0000);
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .legacy-banner-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .legacy-banner-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-1px);
+        }
+
+        /* ---- ニュースカードのリンク化 ---- */
+        .news-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .news-card-link:hover .news-body h4 {
+            color: var(--color-accent, #8b0000);
+        }
+        .news-details {
+            margin-top: 0.9rem;
+        }
+        .news-details summary {
+            color: var(--color-accent, #8b0000);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            list-style-position: inside;
+        }
+        .news-details[open] summary {
+            margin-bottom: 0.75rem;
+        }
+        .news-card:focus {
+            outline: 3px solid var(--color-accent, #8b0000);
+            outline-offset: 4px;
+        }
+
+        /* ---- microCMS ローディング / エラー ---- */
+        .microcms-loading {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem;
+            gap: 1rem;
+            color: #888;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e0e0e0;
+            border-top-color: var(--color-accent, #8b0000);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .microcms-error,
+        .microcms-notice {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            background: #f9f9f9;
+            border-radius: 8px;
+            font-family: var(--font-jp, sans-serif);
+        }
+        .microcms-error { color: #c0392b; background: #fdf0f0; }
+        .microcms-notice code {
+            background: #eee;
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        .no-posts {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-family: var(--font-jp, sans-serif);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header" class="header scrolled">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="index.html">
+                    <span class="logo-en">HITOTSUBASHI HANDBALL</span>
+                    <span class="logo-jp">一橋大学体育会ハンドボール部</span>
+                </a>
+            </h1>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                    <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                    <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                    <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                    <li><a href="media.html" class="active">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="recruit.html" class="btn btn-sm btn-outline">新入生の方へ</a>
+            </div>
+            <button class="menu-trigger" id="menu-trigger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US<span>部紹介</span></a></li>
+                <li><a href="members.html">MEMBERS<span>メンバー</span></a></li>
+                <li><a href="matches.html">MATCHES<span>試合情報</span></a></li>
+                <li><a href="calendar.html">CALENDAR<span>カレンダー</span></a></li>
+                <li><a href="media.html">MEDIA<span>ブログ・ギャラリー</span></a></li>
+                    <li><a class="contact-nav-link" href="recruit.html#contact">CONTACT<span>お問い合わせ</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h2 class="page-title fade-in">MEDIA</h2>
+                <p class="page-subtitle fade-in">ブログ・ギャラリー</p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section fade-in" style="background: #fff;">
+            <div class="container">
+                <h3 class="section-title text-center" style="text-align:center; margin-bottom: 2rem;">GALLERY</h3>
+                <div class="gallery-grid" id="microcms-gallery-grid" aria-live="polite">
+                    <p class="gallery-status">ギャラリーは準備中です。</p>
+                </div>
+                <dialog class="album-dialog" id="album-dialog" aria-label="アルバム写真一覧">
+                    <div class="album-dialog-head"><div><h3 id="album-dialog-title"></h3><p id="album-dialog-category"></p><button class="share-link-button" id="album-copy-link" type="button">このアルバムのURLをコピー</button></div><button class="album-dialog-close" type="button" aria-label="閉じる">×</button></div>
+                    <div class="album-photo-grid" id="album-photo-grid"></div>
+                </dialog>
+                <dialog class="photo-lightbox" id="photo-lightbox" aria-label="写真拡大表示">
+                    <button class="photo-lightbox-close" type="button" aria-label="閉じる">×</button><img id="photo-lightbox-image" alt="">
+                </dialog>
+            </div>
+        </section>
+
+        <!-- Blog & News Section (microCMS 連携) -->
+        <section class="section news-section fade-in">
+            <div class="container">
+                <h3 class="section-title text-center" style="text-align:center; margin-bottom: 2rem;">BLOG &amp; NEWS</h3>
+                <div class="year-tabs" id="blog-year-tabs" role="tablist" aria-label="ブログ年度"></div>
+
+                <!-- 旧HPリンクバナー -->
+                <div class="legacy-banner" id="legacy-hp-banner">
+                    <span class="legacy-banner-icon"><i class="fas fa-archive"></i></span>
+                    <div class="legacy-banner-text">
+                        <strong>以前のHPをお探しですか？</strong>
+                        公式サイト移行中のため、旧公式サイトのブログ・過去の記事はこちらからご覧いただけます。
+                    </div>
+                    <a href="https://www.hit-u-handball.com/blog_top/" id="legacy-hp-link" class="legacy-banner-btn" target="_blank" rel="noopener">
+                        以前のHPはこちら <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- microCMS から動的取得するブロググリッド -->
+                <div class="news-grid" id="microcms-blog-grid">
+                    <!-- js/microcms.js によって記事が自動挿入されます -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hitotsubashi University Handball Club. All Rights Reserved.</p>
+                <a href="login.html" class="admin-login-link">管理者ログイン</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/microcms-config.js"></script>
+    <script src="js/microcms.js?v=media-menu-legacy-link-20261204"></script>
+    <script src="script.js?v=media-menu-legacy-link-20261204"></script>
+</body>
+
+</html>
