@@ -783,7 +783,7 @@ function renderGalleryAlbums(items) {
   const requestedAlbumId = new URLSearchParams(window.location.search).get('album');
   if (requestedAlbumId && albumCards.has(requestedAlbumId)) {
     requestAnimationFrame(() => {
-      albumCards.get(requestedAlbumId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      albumCards.get(requestedAlbumId).scrollIntoView({ behavior: 'auto', block: 'center' });
       albumCards.get(requestedAlbumId).click();
     });
   }
@@ -906,7 +906,7 @@ function appendSanitizedNode(parent, node) {
     }
   }
   if (tagName === 'img') {
-    const src = safeContentURL(node.getAttribute('src'));
+    const rawSrc = safeContentURL(node.getAttribute('src')); const src = rawSrc && rawSrc.includes("microcms-assets.io") ? (rawSrc + (rawSrc.includes("?") ? "&" : "?") + "w=900&q=80&fm=webp") : rawSrc; node.setAttribute("loading", "eager");
     if (!src) return;
     safeElement.src = src;
     safeElement.alt = node.getAttribute('alt') || '';
@@ -952,7 +952,7 @@ function focusCMSPostFromURL(posts) {
   if (details) details.open = true;
   const scrollToArticle = () => {
     const y = article.getBoundingClientRect().top + window.scrollY - 90;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
   };
   requestAnimationFrame(scrollToArticle);
   setTimeout(scrollToArticle, 300);
@@ -972,7 +972,7 @@ function buildNewsCard(post, mode = 'full') {
   const thumbnail = document.createElement('div');
   thumbnail.className = 'news-thumb';
   const image = document.createElement('img');
-  image.src = safeContentURL(post.thumbnail?.url) || 'images/IMG_1641.JPG';
+  const rawThumb = safeContentURL(post.thumbnail?.url); image.src = rawThumb ? (rawThumb + (rawThumb.includes("?") ? "&" : "?") + "w=900&q=80&fm=webp") : 'images/IMG_1641.JPG';
   image.alt = String(post.title || '');
   image.loading = 'lazy';
   thumbnail.appendChild(image);
