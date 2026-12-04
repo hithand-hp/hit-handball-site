@@ -460,7 +460,7 @@ function applySiteSettings(settings) {
   const cmsVisionMessage = String(settings.visionMessage || '').trim();
   if (visionMessage && cmsVisionMessage) visionMessage.textContent = cmsVisionMessage;
 
-  setCMSLink('footer-contact-link', settings.contactUrl);
+  setCMSLink('footer-contact-link', settings.contactUrl, 'recruit.html#contact');
   applyContactNavigation(settings.contactUrl);
   setCMSLink('footer-privacy-link', settings.privacyPolicyUrl);
   setCMSLink('legacy-hp-link', settings.legacyArchiveUrl, 'https://www.hit-u-handball.com/blog_top/');

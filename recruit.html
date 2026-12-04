@@ -12,7 +12,7 @@
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=about-vision-cms-20261202">
+    <link rel="stylesheet" href="style.css?v=contact-pending-20261204">
     <style>
         .page-header {
             padding: 150px 0 80px;
@@ -43,6 +43,36 @@
             font-size: clamp(1.35rem, 4vw, 2rem);
             line-height: 1.5;
             margin-bottom: 2rem;
+        }
+
+        .contact-preparation {
+            width: min(100%, 620px);
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-preparation-label {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #f1c66d;
+            font-family: var(--font-en);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .contact-preparation h4 {
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.2rem, 4vw, 1.55rem);
+            line-height: 1.5;
+        }
+
+        .contact-preparation p {
+            color: #dedede;
+            line-height: 1.9;
         }
 
         .financial-intro {
@@ -285,9 +315,12 @@
         <section id="contact" class="section fade-in" style="background: var(--color-black); color: white; text-align: center;">
             <div class="container">
                 <h3 class="section-title" style="color: white;">CONTACT & TRIAL</h3>
-                <p style="margin-bottom: 2rem; color: #ccc;">練習の見学・体験は随時受け付けています。お気軽にご連絡ください。</p>
+                <div id="recruit-contact-pending" class="contact-preparation">
+                    <span class="contact-preparation-label">CONTACT INFORMATION / COMING SOON</span>
+                    <h4>お問い合わせ窓口を準備しています</h4>
+                    <p>練習の見学・体験のお申し込み方法などを、公開に向けて準備中です。ご案内まで今しばらくお待ちください。</p>
+                </div>
                 <a href="" id="recruit-contact-link" class="btn btn-accent btn-lg" hidden>お問い合わせフォームへ</a>
-                <p id="recruit-contact-pending">見学・体験のお問い合わせ先は準備中です。</p>
             </div>
         </section>
     </main>
@@ -303,7 +336,7 @@
     </footer>
 
     <script src="js/microcms-config.js"></script>
-    <script src="js/microcms.js?v=member-order-stable-20261204"></script>
+    <script src="js/microcms.js?v=contact-pending-20261204"></script>
     <script src="script.js?v=site-settings-login-20261202"></script>
 </body>
 
