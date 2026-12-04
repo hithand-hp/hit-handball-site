@@ -36,7 +36,7 @@ const PUBLIC_SITE_SETTINGS_FIELDS = Object.freeze([
   'presidentName', 'presidentPhoto', 'presidentMessage', 'captainName', 'captainPhoto', 'captainMessage',
   'recruitMessageTitle', 'recruitMessageBody',
   'visionMessage',
-  'contactUrl', 'privacyPolicyUrl', 'legacyArchiveUrl',
+  'contactUrl', 'legacyArchiveUrl',
   'beginnerRate', 'weeklyPracticeDays',
 ]);
 const PUBLIC_MEMBER_FIELDS = Object.freeze([
@@ -461,7 +461,6 @@ function applySiteSettings(settings) {
 
   setCMSLink('footer-contact-link', 'recruit.html#contact', 'recruit.html#contact');
   applyContactNavigation();
-  setCMSLink('footer-privacy-link', settings.privacyPolicyUrl);
   setCMSLink('legacy-hp-link', settings.legacyArchiveUrl, 'https://www.hit-u-handball.com/blog_top/');
   setCMSLink('recruit-contact-link', settings.contactUrl);
   const recruitContactPending = document.getElementById('recruit-contact-pending');
