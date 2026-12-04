@@ -325,7 +325,8 @@ function createElement(tagName, className, text) {
 }
 
 function renderCMSGreeting(container, role, name, photo, message) {
-  if (!name && !photo && !message) return false;
+  // 写真だけでは挨拶として表示せず、名前か本文がある場合にカードを作る。
+  if (!name && !message) return false;
   const card = createElement('article', 'greeting-card');
   if (photo) {
     const imageWrap = createElement('div', 'greeting-img');
@@ -333,6 +334,7 @@ function renderCMSGreeting(container, role, name, photo, message) {
     image.src = photo;
     image.alt = name || role;
     image.loading = 'lazy';
+    image.addEventListener('error', () => imageWrap.remove(), { once: true });
     imageWrap.appendChild(image);
     card.appendChild(imageWrap);
   }
@@ -428,6 +430,8 @@ function applySiteSettings(settings) {
   const greetings = document.getElementById('cms-greetings');
   const greetingsSection = document.getElementById('cms-greetings-section');
   if (greetings && greetingsSection) {
+    greetings.replaceChildren();
+    greetingsSection.hidden = true;
     const presidentVisible = renderCMSGreeting(
       greetings,
       '部長 / PRESIDENT',
@@ -614,6 +618,7 @@ function renderMembers(members) {
         image.src = photoURL;
         image.alt = `${getCMSFieldText(member.name) || '部員'}さんのプロフィール写真`;
         image.loading = 'lazy';
+        image.addEventListener('error', () => photo.remove(), { once: true });
         photo.appendChild(image);
         card.appendChild(photo);
       }
