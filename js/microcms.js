@@ -248,6 +248,8 @@ function getCMSImageURL(value) {
   return safeContentURL(src);
 }
 
+let isLeavingPage = false;
+
 function setCMSCardImage(image, imageURL) {
   const imageWrap = image?.closest('.target-img-wrap');
   if (!image || !imageWrap) return;
@@ -258,13 +260,29 @@ function setCMSCardImage(image, imageURL) {
   image.removeAttribute('src');
   if (!imageURL) return;
 
-  image.onload = () => { imageWrap.hidden = false; };
+  image.onload = () => {
+    if (!isLeavingPage) imageWrap.hidden = false;
+  };
   image.onerror = () => {
     imageWrap.hidden = true;
     image.removeAttribute('src');
   };
   image.src = imageURL;
 }
+
+window.addEventListener('pagehide', () => {
+  isLeavingPage = true;
+  document.querySelectorAll('.target-img-wrap').forEach((imageWrap) => {
+    imageWrap.hidden = true;
+  });
+});
+
+window.addEventListener('pageshow', (event) => {
+  isLeavingPage = false;
+  if (event.persisted && document.querySelector('.recruit-card, .obog-card')) {
+    renderSiteSettings();
+  }
+});
 
 async function copyShareURL(param, id, button) {
   const url = new URL(`${window.location.origin}${window.location.pathname}`);
