@@ -231,6 +231,7 @@ async function fetchCMSObject(apiName, fields = []) {
   const url = `https://${MICROCMS_SERVICE_ID}.microcms.io/api/v1/${encodeURIComponent(apiName)}${query}`;
   const res = await fetch(url, {
     headers: { 'X-MICROCMS-API-KEY': MICROCMS_API_KEY },
+    cache: 'no-store',
   });
   if (!res.ok) throw new Error(`microCMS API error: ${res.status}`);
   const data = await res.json();
@@ -245,6 +246,24 @@ function getCMSSelectValue(value) {
 function getCMSImageURL(value) {
   const src = typeof value === 'string' ? value : value?.url;
   return safeContentURL(src);
+}
+
+function setCMSCardImage(image, imageURL) {
+  const imageWrap = image?.closest('.target-img-wrap');
+  if (!image || !imageWrap) return;
+
+  imageWrap.hidden = true;
+  image.onload = null;
+  image.onerror = null;
+  image.removeAttribute('src');
+  if (!imageURL) return;
+
+  image.onload = () => { imageWrap.hidden = false; };
+  image.onerror = () => {
+    imageWrap.hidden = true;
+    image.removeAttribute('src');
+  };
+  image.src = imageURL;
 }
 
 async function copyShareURL(param, id, button) {
@@ -385,8 +404,8 @@ function applySiteSettings(settings) {
   const recruitCardImage = document.querySelector('.recruit-card .target-img-wrap img');
   const obogCardImage = document.querySelector('.obog-card .target-img-wrap img');
   const recruitBannerImage = document.querySelector('.banner-img');
-  if (recruitImage && recruitCardImage) recruitCardImage.src = recruitImage;
-  if (obogImage && obogCardImage) obogCardImage.src = obogImage;
+  setCMSCardImage(recruitCardImage, recruitImage);
+  setCMSCardImage(obogCardImage, obogImage);
   if (recruitImage && recruitBannerImage) recruitBannerImage.src = recruitImage;
 
   const aboutValues = [
